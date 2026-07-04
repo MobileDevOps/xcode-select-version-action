@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "This action sets the Xcode version to use for subsequent steps in a workflow.",
   "main": "main.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -18,7 +22,6 @@
   },
   "homepage": "https://github.com/MobileDevOps/xcode-select-version-action#readme",
   "dependencies": {
-    "@actions/core": "^1.10.0",
-    "@actions/github": "^5.1.1"
+    "@actions/core": "^3.0.1"
   }
 }

@@ -1,14 +1,13 @@
-const core = require('@actions/core');
-const github = require('@actions/github');
-const fs = require('fs');
-const exec = require("child_process");
+import * as core from '@actions/core';
+import { existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 
 try {
     const xcodeVersion = core.getInput('xcode-select-version');
     const xcodePath = `/Applications/Xcode_${xcodeVersion}.app`;
 
-    if(fs.existsSync(xcodePath)) {
-        exec.execSync(`sudo xcode-select -s ${xcodePath}`);
+    if(existsSync(xcodePath)) {
+        execSync(`sudo xcode-select -s ${xcodePath}`);
     } else {
         core.setFailed(`Xcode ${xcodeVersion} not installed`);
     }
