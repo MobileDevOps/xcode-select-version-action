@@ -3,6 +3,7 @@
 # Xcode Select Version
 
 [![CI](https://github.com/MobileDevOps/xcode-select-version-action/actions/workflows/ci.yml/badge.svg)](https://github.com/MobileDevOps/xcode-select-version-action/actions/workflows/ci.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/marketplace-xcode--select--version-purple?logo=github)](https://github.com/marketplace/actions/xcode-select-version)
 [![Release](https://img.shields.io/github/v/release/MobileDevOps/xcode-select-version-action)](https://github.com/MobileDevOps/xcode-select-version-action/releases)
 [![License: MIT](https://img.shields.io/github/license/MobileDevOps/xcode-select-version-action)](LICENSE)
 
