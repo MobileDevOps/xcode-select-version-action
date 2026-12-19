@@ -1,16 +1,24 @@
-import * as core from '@actions/core';
+// Uses only Node.js built-ins, so that the action needs no node_modules folder.
+import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { execSync } from 'node:child_process';
+
+// Shows the message as an error in the workflow run and fails the step
+function setFailed(message) {
+    const escaped = message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+    console.log(`::error::${escaped}`);
+    process.exitCode = 1;
+}
 
 try {
-    const xcodeVersion = core.getInput('xcode-select-version');
+    // The runner passes the input xcode-select-version in this environment variable
+    const xcodeVersion = (process.env['INPUT_XCODE-SELECT-VERSION'] ?? '').trim();
     const xcodePath = `/Applications/Xcode_${xcodeVersion}.app`;
 
-    if(existsSync(xcodePath)) {
-        execSync(`sudo xcode-select -s ${xcodePath}`);
+    if (existsSync(xcodePath)) {
+        execFileSync('sudo', ['xcode-select', '-s', xcodePath], { stdio: 'inherit' });
     } else {
-        core.setFailed(`Xcode ${xcodeVersion} not installed`);
+        setFailed(`Xcode ${xcodeVersion} not installed`);
     }
 } catch (error) {
-    core.setFailed(error.message);
+    setFailed(error.message);
 }

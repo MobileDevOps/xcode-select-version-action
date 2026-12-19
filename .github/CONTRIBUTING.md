@@ -1,17 +1,36 @@
-# Contributing
+# Contributing to Xcode Select Version
 
-When contributing to this repository, please first discuss the change you wish to make via issue,
-email, or any other method with the owners of this repository before making a change. 
+Thank you for your interest in contributing! Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-Please note we have a code of conduct, please follow it in all your interactions with the project.
+## Development setup
 
-## Pull Request Process
+1. Fork and clone the repository
+2. Create a branch: `git checkout -b feat/my-feature`
+3. Change `main.js`. It has no dependencies and no build step.
 
-1. Ensure any install or build dependencies are removed before the end of the layer when doing a 
-   build.
-2. Update the README.md with details of changes to the interface, this includes new environment 
-   variables, exposed ports, useful file locations and container parameters.
-3. Increase the version numbers in any examples files and the README.md to the new version that this
-   Pull Request would represent. The versioning scheme we use is [SemVer](http://semver.org/).
-4. You may merge the Pull Request in once you have the sign-off of one other developer, or if you 
-   do not have permission to do that, you may request the second reviewer to merge it for you.
+On a Mac with an Xcode in `/Applications/Xcode_26.6.app`, you can run the action locally. It changes the selected Xcode of your Mac:
+
+```sh
+env 'INPUT_XCODE-SELECT-VERSION=26.6' node main.js
+```
+
+The CI runs the action on all supported runner images and checks the selected version.
+
+## Update the runner images
+
+When GitHub changes the [macOS images](https://github.com/actions/runner-images/tree/main/images/macos), update the tables in `README.md` and the matrix in `.github/workflows/ci.yml`. Test the newest and the oldest Xcode version of each image.
+
+## Pull requests
+
+1. Add your change to `CHANGELOG.md` under `[Unreleased]`
+2. Open a pull request against `main` with a descriptive title
+
+Use [Conventional Commits](https://www.conventionalcommits.org) for commit messages, for example `feat:`, `fix:`, `docs:` or `chore:`.
+
+## Releases
+
+Maintainers create a release like this:
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` to the new version and set the same version in `package.json`
+2. Create a GitHub release with a new tag, for example `v1.2.0`
+3. Move the major tag, so that users of `@v1` get the release: `git tag -f v1 v1.2.0 && git push -f origin v1`

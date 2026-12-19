@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem with a runner image
+    url: https://github.com/actions/runner-images/issues
+    about: Report missing or broken Xcode versions of the GitHub-hosted runners there
+  - name: Security vulnerability
+    url: https://github.com/MobileDevOps/xcode-select-version-action/security/policy
+    about: Report security issues privately

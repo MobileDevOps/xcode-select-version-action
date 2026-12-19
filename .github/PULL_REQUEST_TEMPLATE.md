@@ -1,13 +1,17 @@
+## Description
 
-Short summary ...
+<!-- What does this PR do, and why? -->
 
-### Type of change
+## Type of Change
 
-- [ ] bug fix
-- [ ] new feature
-- [ ] code style / documentation
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Runner image or Xcode version update
+- [ ] Documentation update
 
-### What does this implement/fix? Explain your changes.
+## Checklist
 
-...
-
+- [ ] The CI passes on all runner images
+- [ ] README updated
+- [ ] `CHANGELOG.md` updated under `[Unreleased]`

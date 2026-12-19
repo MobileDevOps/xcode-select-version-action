@@ -1,0 +1,16 @@
+# Dependencies: the action must not need any
+node_modules/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

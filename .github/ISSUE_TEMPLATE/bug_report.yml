@@ -1,0 +1,43 @@
+name: Bug Report
+description: The action does not select the Xcode version or fails
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happens, and what did you expect?
+    validations:
+      required: true
+
+  - type: input
+    id: runner
+    attributes:
+      label: Runner label
+      placeholder: macos-26
+    validations:
+      required: true
+
+  - type: input
+    id: xcode
+    attributes:
+      label: Value of xcode-select-version
+      placeholder: "26.6"
+    validations:
+      required: true
+
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: The job that uses the action
+      render: yaml
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      render: shell

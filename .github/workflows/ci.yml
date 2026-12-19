@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: Xcode ${{ matrix.xcode-select-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: xcode-27
+            xcode-select-version: "27.3"
+          - os: xcode-27
+            xcode-select-version: "27.0"
+          - os: macos-26
+            xcode-select-version: "26.6"
+          - os: macos-26
+            xcode-select-version: "26.0.1"
+          - os: macos-15
+            xcode-select-version: "16.4"
+          - os: macos-15
+            xcode-select-version: "16.0"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode Select Version
+        uses: ./
+        with:
+          xcode-select-version: ${{ matrix.xcode-select-version }}
+
+      - name: Check selected version
+        env:
+          EXPECTED: Xcode ${{ matrix.xcode-select-version }}
+        run: |
+          xcodebuild -version
+          test "$(xcodebuild -version | head -n 1)" = "$EXPECTED"
+
+  not-installed:
+    name: Fails if the version is not installed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode Select Version
+        id: select
+        continue-on-error: true
+        uses: ./
+        with:
+          xcode-select-version: "1.0"
+
+      - name: Check that the action failed
+        env:
+          OUTCOME: ${{ steps.select.outcome }}
+        run: test "$OUTCOME" = failure

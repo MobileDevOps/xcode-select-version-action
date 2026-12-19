@@ -1,7 +1,39 @@
-# Xcode Select Version GitHub Action
+![Xcode Select Version: choose the Xcode version of your GitHub Actions job](docs/social.png)
 
-This action sets the Xcode version to use for subsequent steps in a workflow.
-It supports only the installed Xcode versions on the GitHub-hosted runners.
+# Xcode Select Version
+
+[![CI](https://github.com/MobileDevOps/xcode-select-version-action/actions/workflows/ci.yml/badge.svg)](https://github.com/MobileDevOps/xcode-select-version-action/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MobileDevOps/xcode-select-version-action)](https://github.com/MobileDevOps/xcode-select-version-action/releases)
+[![License: MIT](https://img.shields.io/github/license/MobileDevOps/xcode-select-version-action)](LICENSE)
+
+GitHub's macOS runners have several Xcode versions installed, and the default version changes over time. This action selects the version you want for all following steps of the job, so that an image update doesn't change your build.
+
+## Usage
+
+```yaml
+on: [push]
+
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - name: Xcode Select Version
+        uses: MobileDevOps/xcode-select-version-action@v1
+        with:
+          xcode-select-version: "27.2"
+      - run: xcodebuild -version
+```
+
+| Input | Required | Description |
+| ----- | -------- | ----------- |
+| `xcode-select-version` | Yes | Version of an Xcode that is [installed on the runner](#xcode-versions) |
+
+Put the version in quotes. Without quotes, YAML reads a version such as `16.0` as a number.
+
+## How it works
+
+The action runs `sudo xcode-select -s /Applications/Xcode_<version>.app`. It doesn't download Xcode: if the version is not installed on the runner, the step fails with `Xcode <version> not installed`.
 
 ## Xcode versions
 
@@ -62,21 +94,10 @@ See the [macos-15-arm64 runner page](https://github.com/actions/runner-images/bl
 | 16.1           | 16B40    | /Applications/Xcode_16.1.app   |
 | 16.0           | 16A242d  | /Applications/Xcode_16.0.app   |
 
-## Usage
+## Contributing
 
-```yaml
-on: [push]
+Contributions are welcome. Please read the [contributing guide](.github/CONTRIBUTING.md) and the [code of conduct](.github/CODE_OF_CONDUCT.md) first. For help, see [SUPPORT](.github/SUPPORT.md).
 
-jobs:
-  main:
-    runs-on: xcode-27
-    steps:
-      - uses: actions/checkout@v7
-      - name: Xcode Select Version
-        uses: mobiledevops/xcode-select-version-action@v1
-        with:
-          xcode-select-version: "27.2"
-      - run: xcodebuild -version
-```
+## License
 
-Put the version in quotes. Without quotes, YAML reads a version such as `16.0` as a number.
+[MIT](LICENSE)
