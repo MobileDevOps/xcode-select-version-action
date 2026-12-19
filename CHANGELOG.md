@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and this proj
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-19
+
 ### Added
 
 - Documentation and tests for the `xcode-27` runner image
@@ -40,6 +42,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and this proj
 
 - Initial release
 
-[Unreleased]: https://github.com/MobileDevOps/xcode-select-version-action/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/MobileDevOps/xcode-select-version-action/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/MobileDevOps/xcode-select-version-action/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/MobileDevOps/xcode-select-version-action/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/MobileDevOps/xcode-select-version-action/releases/tag/v1.0.0

@@ -1,6 +1,6 @@
 {
   "name": "xcode-select-version-action",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "This action sets the Xcode version to use for subsequent steps in a workflow.",
   "main": "main.js",
   "type": "module",
